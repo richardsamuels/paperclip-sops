@@ -1,0 +1,34 @@
+{
+  "name": "paperclip-sops",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "paperclipPlugin": {
+    "manifest": "./dist/manifest.js",
+    "worker": "./dist/worker.js",
+    "ui": "./dist/ui"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc && esbuild ui/index.jsx --bundle --format=esm --external:react --external:@paperclipai/plugin-sdk/ui --outfile=dist/ui/index.js",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@paperclipai/plugin-sdk": "2026.1221.0",
+    "yaml": "^2.8.2"
+  },
+  "devDependencies": {
+    "@paperclipai/shared": "2026.1221.0",
+    "@types/node": "^22",
+    "typescript": "~5.9.3",
+    "esbuild": "^0.28.0",
+    "prettier": "^3.10.3"
+  }
+}
